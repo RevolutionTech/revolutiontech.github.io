@@ -80,10 +80,6 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     },
     additionalLinks: [
       {
-        url: "https://bg-shortlist.revolutiontech.ca/",
-        description: "View Site",
-      },
-      {
         url: "https://github.com/RevolutionTech/bg-shortlist",
         description: "View Source Code",
       },
