@@ -172,7 +172,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
   {
     name: "PerDiem",
     slug: "perdiem",
-    visible: true,
+    visible: false,
     year: 2016,
     description: (
       <>
@@ -281,7 +281,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
   {
     name: "Goslinks",
     slug: "goslinks",
-    visible: true,
+    visible: false,
     year: 2019,
     description: (
       <>
@@ -746,7 +746,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
   {
     name: "Yahtzee",
     slug: "yahtzee",
-    visible: true,
+    visible: false,
     year: 2010,
     description: (
       <>
@@ -787,7 +787,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
   {
     name: "Letterboard",
     slug: "letterboard",
-    visible: true,
+    visible: false,
     year: 2019,
     description: (
       <>
@@ -830,7 +830,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
   {
     name: "Dutch Blitz Sidekick",
     slug: "dutch-blitz-sidekick",
-    visible: true,
+    visible: false,
     year: 2012,
     description: (
       <>
@@ -866,7 +866,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
   {
     name: "Asteroids",
     slug: "asteroids",
-    visible: true,
+    visible: false,
     year: 2006,
     description: (
       <>
