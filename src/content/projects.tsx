@@ -58,34 +58,6 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     ],
   },
   {
-    name: "BG Shortlist",
-    slug: "bg-shortlist",
-    visible: true,
-    year: 2026,
-    description: (
-      <>
-        An app for picking the board games to bring to an event. The organizer
-        builds a shortlist by filtering a{" "}
-        <a href="https://boardgamegeek.com/" target="_blank" rel="noreferrer">
-          BoardGameGeek
-        </a>{" "}
-        collection, then shares a link so that participants can vote on the
-        games they want to play.
-      </>
-    ),
-    platforms: [Platform.WEB],
-    screenshotCaptions: {
-      "bg-shortlist0": "Filter games to build a shortlist",
-      "bg-shortlist1": "Vote on the games in a shared shortlist",
-    },
-    additionalLinks: [
-      {
-        url: "https://github.com/RevolutionTech/bg-shortlist",
-        description: "View Source Code",
-      },
-    ],
-  },
-  {
     name: "Where to Play",
     slug: "where-to-play",
     visible: true,
@@ -112,6 +84,34 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
       },
       {
         url: "https://github.com/RevolutionTech/where-to-play",
+        description: "View Source Code",
+      },
+    ],
+  },
+  {
+    name: "BG Shortlist",
+    slug: "bg-shortlist",
+    visible: true,
+    year: 2026,
+    description: (
+      <>
+        An app for picking the board games to bring to an event. The organizer
+        builds a shortlist by filtering a{" "}
+        <a href="https://boardgamegeek.com/" target="_blank" rel="noreferrer">
+          BoardGameGeek
+        </a>{" "}
+        collection, then shares a link so that participants can vote on the
+        games they want to play.
+      </>
+    ),
+    platforms: [Platform.WEB],
+    screenshotCaptions: {
+      "bg-shortlist0": "Filter games to build a shortlist",
+      "bg-shortlist1": "Vote on the games in a shared shortlist",
+    },
+    additionalLinks: [
+      {
+        url: "https://github.com/RevolutionTech/bg-shortlist",
         description: "View Source Code",
       },
     ],
