@@ -1,10 +1,19 @@
 name: Deploy
-on: workflow_dispatch
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
+
+# Two merges close together must not deploy at the same time, or the older
+# build could finish last and replace the newer one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
