@@ -1,4 +1,8 @@
-import { Platform, type ProjectDefinition } from "../project/project";
+import {
+  Platform,
+  type ProjectDefinition,
+  ProjectType,
+} from "../project/project";
 import { PROJECT_REDACTED } from "./Redacted";
 import { PROJECT_SEMANTIC_SORTING } from "./SemanticSorting";
 import { PROJECT_TELEGRAM } from "./Telegram";
@@ -11,6 +15,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Letter Joy",
     slug: "letter-joy",
     visible: true,
+    type: ProjectType.DIGITAL_GAME,
     year: 2022,
     description: (
       <>
@@ -61,6 +66,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Where to Play",
     slug: "where-to-play",
     visible: true,
+    type: ProjectType.SOFTWARE,
     year: 2026,
     description: (
       <>
@@ -92,6 +98,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "BG Shortlist",
     slug: "bg-shortlist",
     visible: true,
+    type: ProjectType.SOFTWARE,
     year: 2026,
     description: (
       <>
@@ -120,6 +127,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "BG RFID",
     slug: "bg-rfid",
     visible: true,
+    type: ProjectType.SOFTWARE,
     year: 2026,
     description: (
       <>
@@ -150,6 +158,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "BG Teach",
     slug: "bg-teach",
     visible: true,
+    type: ProjectType.SOFTWARE,
     year: 2022,
     description: (
       <>
@@ -173,6 +182,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "PerDiem",
     slug: "perdiem",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2016,
     description: (
       <>
@@ -199,6 +209,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "K & L",
     slug: "k-and-l",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2022,
     description: (
       <>
@@ -229,6 +240,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Esprit's Labyrinth",
     slug: "esprits-labyrinth",
     visible: true,
+    type: ProjectType.DIGITAL_GAME,
     year: 2010,
     description: (
       <>
@@ -259,6 +271,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Rooster",
     slug: "rooster",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2020,
     description: (
       <>
@@ -282,6 +295,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Goslinks",
     slug: "goslinks",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2019,
     description: (
       <>
@@ -307,6 +321,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Flamingo",
     slug: "flamingo",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2015,
     description: (
       <>
@@ -330,6 +345,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Seared Quail",
     slug: "seared-quail",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2015,
     description: (
       <>
@@ -365,6 +381,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "django-conditions",
     slug: "django-conditions",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2014,
     description: (
       <>
@@ -400,6 +417,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Blockade",
     slug: "blockade",
     visible: true,
+    type: ProjectType.DIGITAL_GAME,
     year: 2009,
     description: (
       <>
@@ -430,6 +448,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Evil Clutches",
     slug: "evil-clutches",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2006,
     description: (
       <>
@@ -454,6 +473,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Galactic Mail",
     slug: "galactic-mail",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2006,
     description: (
       <>
@@ -478,6 +498,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Lazarus",
     slug: "lazarus",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2006,
     description: (
       <>
@@ -502,6 +523,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Super Rainbow Reef",
     slug: "super-rainbow-reef",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2006,
     description: (
       <>
@@ -525,6 +547,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Koala-BR8",
     slug: "koala-br8",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2006,
     description: (
       <>
@@ -551,6 +574,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Wingman Sam",
     slug: "wingman-sam",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2006,
     description: (
       <>
@@ -575,6 +599,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Tank War",
     slug: "tank-war",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2006,
     description: (
       <>
@@ -598,6 +623,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Tic-Tac-Toe",
     slug: "tic-tac-toe",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2006,
     description: (
       <>
@@ -621,6 +647,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Pyramid Panic",
     slug: "pyramid-panic",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2006,
     description: (
       <>
@@ -645,6 +672,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Hummingbird",
     slug: "hummingbird",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2014,
     description: (
       <>
@@ -667,6 +695,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Acid Drop",
     slug: "acid-drop",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2006,
     description: (
       <>
@@ -691,6 +720,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Attack of the Boom-Boom",
     slug: "attack-of-the-boom-boom",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2006,
     description: (
       <>
@@ -709,6 +739,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Ballistix",
     slug: "ballistix",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2005,
     description: (
       <>
@@ -729,6 +760,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Spring Thing",
     slug: "spring-thing",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2006,
     description: (
       <>
@@ -747,6 +779,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Yahtzee",
     slug: "yahtzee",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2010,
     description: (
       <>
@@ -768,6 +801,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Carrier Owl",
     slug: "carrier-owl",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2019,
     description: (
       <>
@@ -788,6 +822,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Letterboard",
     slug: "letterboard",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2019,
     description: (
       <>
@@ -811,6 +846,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Mockingbird",
     slug: "mockingbird",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2020,
     description: (
       <>
@@ -831,6 +867,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Dutch Blitz Sidekick",
     slug: "dutch-blitz-sidekick",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2012,
     description: (
       <>
@@ -850,6 +887,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Tree Obviator",
     slug: "tree-obviator",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2005,
     description: (
       <>
@@ -867,6 +905,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Asteroids",
     slug: "asteroids",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2006,
     description: (
       <>
@@ -883,6 +922,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Jewel Hunter",
     slug: "jewel-hunter",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2006,
     description: (
       <>
@@ -905,6 +945,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "3D Maze",
     slug: "3d-maze",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2005,
     description: (
       <>
@@ -923,6 +964,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Platform Time",
     slug: "platform-time",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2004,
     description: (
       <>
@@ -945,6 +987,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Maze Daze",
     slug: "maze-daze",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2004,
     description: (
       <>
@@ -966,6 +1009,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Lunar Lander",
     slug: "lunar-lander",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2013,
     description: (
       <>
@@ -988,6 +1032,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Brick",
     slug: "brick",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     description: (
       <>
         Brick is another implementation of the classic retro game (also known as
@@ -1005,6 +1050,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Pong",
     slug: "pong",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     description: (
       <>
         Players control the paddle to prevent the ball from going in on their
@@ -1020,6 +1066,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "django-pigeon",
     slug: "django-pigeon",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2017,
     description: (
       <>
@@ -1050,6 +1097,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Pacman's Back in Red",
     slug: "pacmans-back-in-red",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2004,
     description: (
       <>
@@ -1067,6 +1115,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Flag Frenzy",
     slug: "flag-frenzy",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     description: (
       <>
         Flag Frenzy would seem incredibly arbitrary at first glance. Players
@@ -1094,6 +1143,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Walls of Pure Evil",
     slug: "walls-of-pure-evil",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     description: (
       <>
         Players play as a skull searching for hidden wall creatures within their
@@ -1118,6 +1168,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Catch the Clown",
     slug: "catch-the-clown-nai",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2003,
     description: (
       <>
@@ -1142,6 +1193,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Runaway Dog",
     slug: "runaway-dog",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2003,
     description: (
       <>
@@ -1163,6 +1215,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Butterfly Blaster",
     slug: "butterfly-blaster",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2003,
     description: (
       <>
@@ -1179,6 +1232,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Money Maker",
     slug: "money-maker",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     description: (
       <>
         Money Maker is a different catching &amp; clicking game that&apos;s
@@ -1196,6 +1250,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Mario Catcher",
     slug: "mario-catcher",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2004,
     description: (
       <>
@@ -1216,6 +1271,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Fish Catching",
     slug: "fish-catching",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     description: (
       <>
         Fish Catching is the most complex of these clicking games. There are all
@@ -1231,6 +1287,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Catch Your Own",
     slug: "catch-your-own",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     description: (
       <>
         Catch Your Own is a customizable version of the original Catch the Clown
@@ -1247,6 +1304,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Car Shooter",
     slug: "car-shooter",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     description: (
       <>
         Car Shooter is a simple game where the player&apos;s objective is to
@@ -1262,6 +1320,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Helicopter Chase",
     slug: "helicopter-chase",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     description: (
       <>
         In Helicopter Chase, players shoot down as many helicopters as they can
@@ -1276,6 +1335,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Shooter",
     slug: "shooter",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     description: (
       <>
         In Shooter, players click to fire at the vehicles passing over the
@@ -1290,6 +1350,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Smiley the Smiley",
     slug: "smiley-the-smiley",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2004,
     description: (
       <>
@@ -1306,6 +1367,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Pacman's Back For Those Dots!",
     slug: "pacmans-back-for-those-dots",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     description: (
       <>
         Pacman&apos;s Back For Those Dots! was inspired by the classic game
@@ -1321,6 +1383,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Whack-A-Mole",
     slug: "whack-a-mole",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2003,
     description: (
       <>
@@ -1337,6 +1400,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Bumblebee",
     slug: "bumblebee",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2013,
     description: (
       <>
@@ -1361,6 +1425,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Tic-Tac-Toe",
     slug: "tic-tac-toe-java",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2013,
     description: (
       <>
@@ -1394,6 +1459,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Tic-Tac-Toe (4x4)",
     slug: "tic-tac-toe-4x4",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2010,
     description: (
       <>
@@ -1416,6 +1482,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Super Smash Brothers Brawl: Memory Edition",
     slug: "ssbb-memory-edition",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2010,
     description: (
       <>
@@ -1440,6 +1507,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Memory Match",
     slug: "memory-match",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     description: (
       <>
         Memory Match is a straightforward implementation of Concentration.
@@ -1455,6 +1523,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Switchy-Switchy",
     slug: "switchy-switchy-nai",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     description: (
       <>
         Switchy-Switchy is an implementation of the common game known as Three
@@ -1471,6 +1540,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Tug-O-War",
     slug: "tug-o-war",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     description: (
       <>
         This game is a very simple implementation of the classic we know as Tug
@@ -1487,6 +1557,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Poison Penny",
     slug: "poison-penny",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2009,
     description: (
       <>
@@ -1502,6 +1573,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "My Desktop",
     slug: "my-desktop",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2009,
     description: (
       <>
@@ -1523,6 +1595,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Shrek Adventure Game",
     slug: "shrek-adventure-game-nai",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2003,
     description: (
       <>
@@ -1546,6 +1619,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Eyes",
     slug: "eyes",
     visible: false,
+    type: ProjectType.SOFTWARE,
     description: (
       <>
         Eyes is an implementation of the classic program that follows the cursor
@@ -1558,6 +1632,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Lotto 649 Ticket Generator",
     slug: "lotto-649-ticket-generator",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2009,
     description: (
       <>
@@ -1577,6 +1652,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Lotto 649 Simulator",
     slug: "lotto-649-simulator",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2009,
     description: (
       <>
@@ -1595,6 +1671,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Dice Roll Simulator",
     slug: "dice-roll-simulator",
     visible: false,
+    type: ProjectType.SOFTWARE,
     year: 2009,
     description: (
       <>
@@ -1608,6 +1685,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Jumble",
     slug: "jumble",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2009,
     description: (
       <>
@@ -1623,6 +1701,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Guess the Number",
     slug: "guess-the-number",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2008,
     description: (
       <>
@@ -1640,6 +1719,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Guessing Closer To",
     slug: "guessing-closer-to",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2008,
     description: (
       <>
@@ -1656,6 +1736,7 @@ export const PROJECT_DEFINITIONS: ProjectDefinition[] = [
     name: "Rock, Paper, Scissors!",
     slug: "rock-paper-scissors",
     visible: false,
+    type: ProjectType.DIGITAL_GAME,
     year: 2008,
     description: (
       <>
