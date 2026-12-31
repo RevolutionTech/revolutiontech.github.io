@@ -1,7 +1,7 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, test } from "vitest";
-import { Platform } from "./project/project";
+import { describe, expect, onTestFinished, test, vi } from "vitest";
+import { Platform, ProjectType } from "./project/project";
 import { makeProject, renderSite } from "./test/renderSite";
 
 const projectCard = (name: string) =>
@@ -28,6 +28,281 @@ describe("everything page", () => {
 
     expect(projectCard("Shown Project")).toBeInTheDocument();
     expect(projectCard("Hidden Project")).toBeInTheDocument();
+  });
+});
+
+const filterButton = (name: string) =>
+  within(
+    screen.getByRole("group", { name: "Filter by project type" }),
+  ).getByRole("button", { name });
+
+const showHideButton = () => screen.getByRole("button", { name: /^Filter/ });
+
+const shownProjectNames = () =>
+  screen
+    .queryAllByTestId("project-card")
+    .map((card) => within(card).getByRole("heading").firstChild?.textContent)
+    .map((title) => title?.trim());
+
+const oneProjectOfEachType = [
+  makeProject({
+    name: "Dice Tower",
+    slug: "dice-tower",
+    type: ProjectType.BOARD_GAME,
+  }),
+  makeProject({
+    name: "Space Blaster",
+    slug: "space-blaster",
+    type: ProjectType.DIGITAL_GAME,
+  }),
+  makeProject({
+    name: "Task Tracker",
+    slug: "task-tracker",
+    type: ProjectType.SOFTWARE,
+  }),
+];
+
+describe("project type filter", () => {
+  test("shows all projects when no type is selected", async () => {
+    renderSite("/", oneProjectOfEachType);
+
+    await userEvent.click(showHideButton());
+    expect(shownProjectNames()).toEqual([
+      "Dice Tower",
+      "Space Blaster",
+      "Task Tracker",
+    ]);
+    expect(filterButton("Board Games")).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    expect(filterButton("Digital Games")).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    expect(filterButton("Software")).toHaveAttribute("aria-pressed", "false");
+  });
+
+  test("shows only the projects of one selected type", async () => {
+    renderSite("/", oneProjectOfEachType);
+
+    await userEvent.click(showHideButton());
+    await userEvent.click(filterButton("Digital Games"));
+
+    expect(shownProjectNames()).toEqual(["Space Blaster"]);
+    expect(filterButton("Digital Games")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(window.location.search).toBe("?type=digital-game");
+  });
+
+  test("shows the projects of either of two selected types", async () => {
+    renderSite("/", oneProjectOfEachType);
+
+    await userEvent.click(showHideButton());
+    await userEvent.click(filterButton("Software"));
+    await userEvent.click(filterButton("Board Games"));
+
+    expect(shownProjectNames()).toEqual(["Dice Tower", "Task Tracker"]);
+  });
+
+  test("shows all projects when all three types are selected", async () => {
+    renderSite("/", oneProjectOfEachType);
+
+    await userEvent.click(showHideButton());
+    await userEvent.click(filterButton("Board Games"));
+    await userEvent.click(filterButton("Digital Games"));
+    await userEvent.click(filterButton("Software"));
+
+    expect(shownProjectNames()).toEqual([
+      "Dice Tower",
+      "Space Blaster",
+      "Task Tracker",
+    ]);
+  });
+
+  test("removes a type from the filter when its button is clicked again", async () => {
+    renderSite("/?type=board-game&type=software", oneProjectOfEachType);
+
+    await userEvent.click(filterButton("Board Games"));
+
+    expect(shownProjectNames()).toEqual(["Task Tracker"]);
+    expect(filterButton("Board Games")).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+
+    await userEvent.click(filterButton("Software"));
+
+    expect(shownProjectNames()).toEqual([
+      "Dice Tower",
+      "Space Blaster",
+      "Task Tracker",
+    ]);
+    expect(window.location.search).toBe("");
+  });
+
+  test("applies the filter from a direct link", () => {
+    renderSite("/?type=board-game&type=software", oneProjectOfEachType);
+
+    expect(shownProjectNames()).toEqual(["Dice Tower", "Task Tracker"]);
+    expect(filterButton("Board Games")).toHaveAttribute("aria-pressed", "true");
+    expect(filterButton("Digital Games")).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    expect(filterButton("Software")).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("ignores an unknown type in the URL", () => {
+    renderSite("/?type=puzzle", oneProjectOfEachType);
+
+    expect(shownProjectNames()).toEqual([
+      "Dice Tower",
+      "Space Blaster",
+      "Task Tracker",
+    ]);
+  });
+
+  test("keeps other query parameters", async () => {
+    renderSite("/?source=newsletter", oneProjectOfEachType);
+
+    await userEvent.click(showHideButton());
+    await userEvent.click(filterButton("Software"));
+
+    expect(window.location.search).toBe("?source=newsletter&type=software");
+  });
+
+  test("adds no browser history entry", async () => {
+    renderSite("/", oneProjectOfEachType);
+    await userEvent.click(showHideButton());
+    const historyLength = window.history.length;
+
+    await userEvent.click(filterButton("Software"));
+
+    expect(window.history.length).toBe(historyLength);
+  });
+
+  test("keeps hidden projects hidden on the home page", async () => {
+    renderSite("/", [
+      makeProject({
+        name: "Shown App",
+        slug: "shown",
+        type: ProjectType.SOFTWARE,
+      }),
+      makeProject({
+        name: "Hidden App",
+        slug: "hidden",
+        type: ProjectType.SOFTWARE,
+        visible: false,
+      }),
+    ]);
+
+    await userEvent.click(showHideButton());
+    await userEvent.click(filterButton("Software"));
+
+    expect(shownProjectNames()).toEqual(["Shown App"]);
+  });
+
+  test("filters hidden projects on the everything page", async () => {
+    renderSite("/everything", [
+      makeProject({
+        name: "Hidden App",
+        slug: "hidden-app",
+        type: ProjectType.SOFTWARE,
+        visible: false,
+      }),
+      makeProject({
+        name: "Hidden Game",
+        slug: "hidden-game",
+        type: ProjectType.DIGITAL_GAME,
+        visible: false,
+      }),
+    ]);
+
+    await userEvent.click(showHideButton());
+    await userEvent.click(filterButton("Software"));
+
+    expect(shownProjectNames()).toEqual(["Hidden App"]);
+  });
+
+  test("is still applied after going back from a project page", async () => {
+    renderSite("/", oneProjectOfEachType);
+    await userEvent.click(showHideButton());
+    await userEvent.click(filterButton("Software"));
+    await userEvent.click(projectCard("Task Tracker"));
+
+    window.history.back();
+
+    expect(
+      await screen.findByRole("button", { name: "Software", pressed: true }),
+    ).toBeInTheDocument();
+    expect(shownProjectNames()).toEqual(["Task Tracker"]);
+  });
+
+  test("hides the type buttons at first", () => {
+    renderSite("/", oneProjectOfEachType);
+
+    expect(showHideButton()).toHaveAccessibleName("Filter");
+    expect(showHideButton()).toHaveAttribute("aria-expanded", "false");
+    expect(
+      screen.queryByRole("button", { name: "Software" }),
+    ).not.toBeInTheDocument();
+  });
+
+  test("shows and then hides the type buttons with the Filter button", async () => {
+    renderSite("/", oneProjectOfEachType);
+
+    await userEvent.click(showHideButton());
+
+    expect(showHideButton()).toHaveAttribute("aria-expanded", "true");
+    expect(filterButton("Software")).toBeVisible();
+
+    await userEvent.click(showHideButton());
+
+    expect(showHideButton()).toHaveAttribute("aria-expanded", "false");
+    expect(
+      screen.queryByRole("button", { name: "Software" }),
+    ).not.toBeInTheDocument();
+  });
+
+  test("shows the type buttons at first on a filtered direct link", () => {
+    renderSite("/?type=software", oneProjectOfEachType);
+
+    expect(showHideButton()).toHaveAttribute("aria-expanded", "true");
+    expect(filterButton("Software")).toBeVisible();
+  });
+
+  test("keeps the list filtered when the type buttons are hidden", async () => {
+    renderSite("/?type=software", oneProjectOfEachType);
+
+    await userEvent.click(showHideButton());
+
+    expect(shownProjectNames()).toEqual(["Task Tracker"]);
+    expect(showHideButton()).toHaveAccessibleName(/^Filter ?, active$/);
+    expect(window.location.search).toBe("?type=software");
+  });
+
+  test("does not change the screenshot of a project that stays shown", async () => {
+    const random = vi.spyOn(Math, "random").mockReturnValue(0);
+    onTestFinished(() => random.mockRestore());
+    renderSite("/", [
+      makeProject({
+        name: "Task Tracker",
+        type: ProjectType.SOFTWARE,
+        screenshots: [{ url: "/first.png" }, { url: "/second.png" }],
+      }),
+    ]);
+    random.mockReturnValue(0.99);
+
+    await userEvent.click(showHideButton());
+    await userEvent.click(filterButton("Software"));
+
+    expect(screen.getByAltText("Task Tracker")).toHaveAttribute(
+      "src",
+      "/first.png",
+    );
   });
 });
 

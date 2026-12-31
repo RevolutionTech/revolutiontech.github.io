@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { Platform, type ProjectDefinition } from "./project";
+import { Platform, type ProjectDefinition, ProjectType } from "./project";
 import { attachProjectAssets } from "./projectAssets";
 
 const definition = (
@@ -8,6 +8,7 @@ const definition = (
   name: "Test Project",
   slug: "test-project",
   visible: true,
+  type: ProjectType.DIGITAL_GAME,
   description: "A project used in tests.",
   platforms: [Platform.WEB],
   ...overrides,

@@ -1,5 +1,6 @@
 import { faBirthdayCake, faHourglass } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useState } from "react";
 import { Link } from "react-router";
 
 import { PlatformList } from "./PlatformList";
@@ -14,8 +15,10 @@ interface ProjectCardProps {
 
 export const ProjectPreviewCard = ({ project }: ProjectCardProps) => {
   const { screenshots } = project;
-  const screenshot =
-    screenshots[Math.floor(Math.random() * screenshots.length)];
+  // Picked once, so that the screenshot does not change when the list updates.
+  const [screenshot] = useState(
+    () => screenshots[Math.floor(Math.random() * screenshots.length)],
+  );
   return (
     <Link
       className={styles.card}

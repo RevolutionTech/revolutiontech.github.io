@@ -33,6 +33,19 @@ export const PLATFORM_TO_FA_ICON: Record<Platform, IconDefinition> = {
   [Platform.BOARD_GAME]: faDice,
 };
 
+/** The values appear in the URL of a filtered project list. */
+export enum ProjectType {
+  BOARD_GAME = "board-game",
+  DIGITAL_GAME = "digital-game",
+  SOFTWARE = "software",
+}
+
+export const PROJECT_TYPE_TO_NAME: Record<ProjectType, string> = {
+  [ProjectType.BOARD_GAME]: "Board Games",
+  [ProjectType.DIGITAL_GAME]: "Digital Games",
+  [ProjectType.SOFTWARE]: "Software",
+};
+
 type ProjectLink = {
   url: string;
   description: string;
@@ -48,6 +61,7 @@ export type ProjectDefinition = {
   name: string;
   slug: string;
   visible: boolean;
+  type: ProjectType;
   year?: number;
   description: React.ReactNode;
   details?: React.ReactNode;
